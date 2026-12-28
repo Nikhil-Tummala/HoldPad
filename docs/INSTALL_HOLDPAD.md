@@ -1,10 +1,16 @@
 # Install HoldPad v0.1.0-beta
 
-This candidate targets Apple silicon and macOS 14 or later. macOS 26.7.3 is the version verified on hardware. The candidate ZIP is **ad-hoc signed for local review**, not Developer ID signed or notarized for public download. If Gatekeeper rejects a transferred archive, use a local source build or wait for a signed, notarized package. Do not remove quarantine or disable system protections.
+The [source-only beta](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.1.0-beta) targets Apple silicon and macOS 14 or later. macOS 26.7.3 is the version verified on hardware. No app binary is attached. Build from the official source below; the separately reviewed ad-hoc app remains local.
 
 ## Distribution options
 
-**Build from source.** With Xcode selected, run from the source folder:
+**Build from source.** Clone the [official GitHub repository](https://github.com/Nikhil-Tummala/HoldPad) or download the source ZIP and its checksum from the [pre-release](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.1.0-beta). If you downloaded the ZIP, put both files in the same folder and run:
+
+```zsh
+shasum -a 256 -c HoldPad-0.1.0-beta-source.zip.sha256
+```
+
+Extract the verified ZIP. With Xcode selected, run from the source folder:
 
 ```zsh
 APP="$(sh poc/build-holdpad.sh)" && open "$APP"
@@ -16,7 +22,7 @@ This creates an ad-hoc-signed app locally, with no Developer ID credentials need
 
 ## First launch
 
-1. If reviewing an archive, verify it alongside its `.sha256` file with `shasum -a 256 -c HoldPad-0.1.0-beta-macos-arm64.zip.sha256`. Extract it and move **HoldPad.app** to **Applications** if you want to test launch at login. Quit any other running copy first and keep one installed copy. Launch HoldPad normally.
+1. Use the **HoldPad.app** produced by your local build. Move it to **Applications** if you want to test launch at login. Quit any other running copy first and keep one installed copy. If Gatekeeper rejects a transferred binary, build locally or wait for a signed, notarized build; do not remove quarantine or disable system protections.
 2. Find the small trackpad icon in the menu bar, then open **Trackpad Settings…**. The app starts with controls off and has no Dock icon.
 3. Open **System Settings → Privacy & Security → Input Monitoring** from HoldPad. Add and enable **the running copy** of HoldPad; use **Reveal This App** if you need its location. Quit and reopen the same app if macOS asks. No Accessibility grant is needed. If **Enable controls** stays disabled despite the switch being on, see [Stale Input Monitoring entries](#stale-input-monitoring-entries) below.
 4. Configure the edge controls, apply settings, then choose **Enable controls**. By default, hold right ⌘ by itself, wait a beat, and slide one finger along the left (brightness) or right (volume) edge. Move away from you to increase the level. The ordinary app keeps any new levels when stopped.

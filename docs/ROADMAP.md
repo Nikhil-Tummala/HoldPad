@@ -1,13 +1,11 @@
-# HoldPad roadmap
+# Roadmap
 
-## Initial beta
+HoldPad currently provides two configurable edges for volume and built-in display brightness, with a modifier you choose. This list describes possible improvements, not a schedule or a commitment to ship them.
 
-Ship a small, native menu bar utility: built-in trackpad volume and built-in display brightness, with a configurable modifier, edge layout, sensitivity and direction. Keep controls off on launch and require an explicit enable. Input remains available to other apps. Distribute source under MIT; the separately signed binary path is described in the [installation guide](INSTALL_HOLDPAD.md).
+- **Action assignments:** let users choose which action each edge controls.
+- **More zones and gestures:** explore additional control regions and custom gestures that don't interfere with normal trackpad use.
+- **External trackpads and displays:** investigate more device support; the beta is limited to the built-in trackpad and display brightness.
+- **Cursor behaviour:** explore improvements that preserve ordinary pointer movement. Background cursor freezing is deferred and is not part of the beta.
+- **Downloadable macOS releases:** prepare Developer ID–signed, notarized builds. For now, [build from source](INSTALLATION.md).
 
-## After the initial beta
-
-1. Follow up on concrete hardware reports: cancellation, restart, permission recovery, login items, and enabled CPU and memory use. Publish only verified observations for each machine and build.
-2. Expand compatibility evidence across supported macOS versions and output devices. Missing APIs or unwritable devices should disable only that action.
-3. Consider additional actions and device support after the two current controls are reliable. No dates or features are promised.
-
-Background cursor freezing and cursor crash recovery remain deferred. The foreground experiment is not a production background solution. The beta does not use cursor warping, active suppression or focus stealing.
+Open a [feature request](https://github.com/Nikhil-Tummala/HoldPad/issues/new?template=feature_request.yml) to suggest an improvement or describe a workflow that could work better.

@@ -1,36 +1,63 @@
 # HoldPad
 
-**Hold a key. Slide an edge.** HoldPad is a native macOS menu bar utility for controlling volume and built-in display brightness with the built-in trackpad. Hold right Command by default, then slide one finger along the right edge for volume or the left edge for brightness. The pointer remains free to move.
+**Hold a key. Slide an edge.**
 
-**[v0.1.0-beta](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.1.0-beta) is a source-only pre-release.** It targets macOS 14+ on Apple silicon. Volume, built-in brightness, and restoration were demonstrated on macOS 26.7.3. See the [release notes](CHANGELOG.md) for what is verified and what is still open.
+HoldPad is a macOS menu bar app that uses your built-in trackpad to adjust volume and display brightness. Your pointer stays free to move.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/trackpad-settings-dark.png">
   <img src="docs/screenshots/trackpad-settings-light.png" alt="HoldPad Trackpad Settings with a right Command activation picker and adjustable brightness and volume edge zones.">
 </picture>
 
-*Trackpad Settings, rendered off-screen from the native view and cropped to the activation and layout controls.*
+*Trackpad Settings: choose a modifier and size the two edge zones.*
 
-## Install or build
+## Features
 
-- **Source build:** clone the [official HoldPad repository](https://github.com/Nikhil-Tummala/HoldPad) or download the verified ZIP from the [GitHub pre-release](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.1.0-beta). From the source folder, use the installed Xcode toolchain to build a locally ad-hoc-signed app:
+- Adjust built-in display brightness from the left edge and volume from the right edge.
+- Choose a left- or right-side activation modifier and resize either edge zone.
+- Set sensitivity and direction for each edge independently, or disable an edge.
+- Enable or disable controls from the menu bar. Launch at login is optional, and controls start off on every launch.
+- Works locally, with no telemetry and no cursor freezing.
 
-  ```zsh
-  APP="$(sh poc/build-holdpad.sh)" && open "$APP"
-  ```
+## Requirements
 
-- **Binary options:** no app binary is attached to this pre-release. A public macOS binary is deferred until clean packaging, Developer ID signing, and notarization. See the [installation and distribution guide](docs/INSTALL_HOLDPAD.md).
+- An Apple silicon Mac running macOS 14 or later, with a built-in trackpad.
+- A built-in display for brightness control and an audio output that supports software volume control.
+- Input Monitoring permission. Accessibility permission is not required.
+- Xcode to build from source.
 
-## Set up
+Volume and brightness were verified on macOS 26.7.3. See [known limitations](CHANGELOG.md#known-limitations) for what is not supported or verified.
 
-1. Click the **HoldPad icon in the menu bar** and choose **Trackpad Settings…**. HoldPad does not open a window or show a Dock icon at launch.
-2. Add **HoldPad** in **System Settings → Privacy & Security → Input Monitoring**. The Settings window can open the pane and reveal the exact running app in Finder. If macOS asks, quit and reopen that same copy, then check again. HoldPad does not request Accessibility or record keyboard text.
-3. Configure the modifier, edge widths, sensitivity and direction, then choose **Apply Settings**. **Enable controls** when ready. Quit or disable from the menu bar; Esc three times or ⌃⌥⌘Esc stops controls. Launch at login is optional, and controls begin **off** on every launch.
+## Install from source
 
-HoldPad runs locally, with no telemetry. External display brightness, background cursor freezing and media-key actions are outside this beta. Some audio outputs do not support native volume adjustment.
+[v0.1.0-beta](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.1.0-beta) is a source-only pre-release. Clone the release tag or download the verified source ZIP from GitHub:
 
-## Development and license
+```sh
+git clone --branch v0.1.0-beta https://github.com/Nikhil-Tummala/HoldPad.git
+cd HoldPad
+APP="$(sh poc/build-holdpad.sh)" && open "$APP"
+```
 
-Run the safe automated suite with `cd poc && swift test`. The original icon is drawn by `poc/branding/DrawHoldPadIcon.swift`. Local release packaging is `sh poc/package-holdpad.sh`; it does not publish or install anything. See the [roadmap](docs/ROADMAP.md) and the [verified and unverified beta behaviour](CHANGELOG.md).
+## Use HoldPad
 
-HoldPad is licensed under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for references used by the project.
+1. Click the HoldPad icon in the menu bar and choose **Trackpad Settings…**. HoldPad does not open a window or show a Dock icon at launch.
+2. Add HoldPad under **System Settings → Privacy & Security → Input Monitoring**. In Settings, choose **Check Again** or reopen the app if macOS asks.
+3. Keep the defaults or configure the edges and choose **Apply Settings**. Then choose **Enable controls**.
+4. Hold right Command by itself, then touch down with one finger on an enabled edge and slide. By default, sliding away from you increases the level. Lift your finger or release the modifier to stop adjusting.
+
+Choose **Disable controls** from the menu bar, press Esc three times, or press Control–Option–Command–Esc to turn off controls.
+
+## Documentation
+
+- [Installation](docs/INSTALLATION.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Changelog](CHANGELOG.md)
+- [Roadmap](docs/ROADMAP.md)
+
+## Contributing
+
+Bug reports and focused contributions are welcome. Read the [contribution guide](CONTRIBUTING.md) to build the app, run the tests, or propose a change. Use [GitHub Issues](https://github.com/Nikhil-Tummala/HoldPad/issues) for bugs and feature requests.
+
+## License
+
+HoldPad is licensed under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md).

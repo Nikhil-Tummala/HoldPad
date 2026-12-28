@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a problem with HoldPad
+body:
+  - type: markdown
+    attributes:
+      value: Before reporting an issue, check [Troubleshooting](https://github.com/Nikhil-Tummala/HoldPad/blob/main/docs/TROUBLESHOOTING.md). Please redact any personal information from screenshots or excerpts.
+  - type: input
+    id: version
+    attributes:
+      label: HoldPad version
+      placeholder: v0.1.0-beta or commit hash
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: macOS 26.7.3, Apple silicon MacBook Pro
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the modifier or edge involved and any relevant device or permission state.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behaviour
+      description: What should have happened, and what did you see?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: Include a short redacted excerpt or screenshot only if it helps explain the issue.

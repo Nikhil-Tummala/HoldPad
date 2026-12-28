@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement to HoldPad
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the workflow and what makes it difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: How should HoldPad help?
+      description: Describe the behaviour you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workarounds or alternatives
+      description: Anything you have tried that might help explain the request.

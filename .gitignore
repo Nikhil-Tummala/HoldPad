@@ -1,0 +1,24 @@
+# Build artifacts
+.build*/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcarchive
+
+# macOS
+.DS_Store
+
+# Locally installed agent skills (reproduce via docs/SKILLS.md and skills-lock.json)
+.claude/skills/
+.claude/settings.local.json
+.agents/
+
+# Local diagnostics, touch recordings, temporary research, personal logs
+logs/
+*.log
+recordings/
+*.touchlog
+research-tmp/
+*.profraw

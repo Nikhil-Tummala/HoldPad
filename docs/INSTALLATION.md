@@ -1,32 +1,36 @@
 # Installation
 
-HoldPad targets macOS 14 or later on Apple silicon. It uses the built-in trackpad and controls built-in display brightness and supported audio outputs. The beta is source-only; there is no signed, notarized app to download.
+HoldPad targets macOS 14 or later on Apple silicon. It uses the built-in trackpad and controls built-in display brightness and supported audio outputs. The v0.2.0 pre-release is source-only; there is no signed, notarized app to download.
 
 ## Build from source
 
-Install [Xcode](https://developer.apple.com/xcode/) and make sure its command-line tools are selected. Then run:
+Install [Xcode](https://developer.apple.com/xcode/) and make sure its command-line tools are selected. Clone the release tag and build from the repository root:
 
 ```sh
-git clone --branch v0.1.0-beta https://github.com/Nikhil-Tummala/HoldPad.git
+git clone --branch v0.2.0 https://github.com/Nikhil-Tummala/HoldPad.git
 cd HoldPad
-APP="$(sh poc/build-holdpad.sh)" && open "$APP"
+APP="$(sh scripts/build-holdpad.sh)" && open "$APP"
 ```
 
-Alternatively, download the source ZIP and its checksum from [Releases](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.1.0-beta). Keep the two files in the same folder and verify the download before extracting:
+Alternatively, download the source ZIP and its checksum from the [v0.2.0 pre-release](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.2.0). Keep the two files in the same folder and verify the download before extracting:
 
 ```sh
-shasum -a 256 -c HoldPad-0.1.0-beta-source.zip.sha256
+shasum -a 256 -c HoldPad-0.2.0-source.zip.sha256
 ```
 
-From the extracted folder, run `APP="$(sh poc/build-holdpad.sh)" && open "$APP"`. The script makes a locally signed app. Quit it before moving it to Applications if you prefer to keep it there. Use one copy so macOS can associate permissions with the copy you actually run.
+Extract the ZIP and run `APP="$(sh scripts/build-holdpad.sh)" && open "$APP"` from its source folder. The script makes a locally signed app. Quit it before moving it to Applications if you prefer to keep it there. Use one copy so macOS can associate permissions with the copy you actually run.
 
 ## First launch
 
 1. Open **Trackpad Settings…** from the HoldPad menu bar icon.
-2. In **System Settings → Privacy & Security → Input Monitoring**, add and enable the copy of HoldPad you are running. HoldPad can open this pane and reveal its app in Finder. Accessibility permission is not needed.
+2. In **System Settings → Privacy & Security → Input Monitoring**, add and enable the copy of HoldPad you are running. HoldPad can open this pane and reveal its app in Finder. Accessibility permission is not needed for the volume or brightness sliders.
 3. Choose **Check Again** or quit and reopen the same copy if macOS asks. Configure the edge controls, choose **Apply Settings**, and then **Enable controls**.
 
 HoldPad starts with controls off. If you choose **Open at Login** in Trackpad Settings, approve the item in macOS if asked. This opens HoldPad at login but does not enable its controls.
+
+## Optional media keys
+
+In Trackpad Settings, turn on **Use the top edge for media controls** and choose **Apply Settings**. If needed, use **Request Media Key Access…** and allow the copy you intend to run in the macOS permission pane. This is separate from Input Monitoring. You can leave media keys off and keep using the sliders without granting event-posting permission.
 
 For permission, device, and login issues, see [Troubleshooting](TROUBLESHOOTING.md).
 

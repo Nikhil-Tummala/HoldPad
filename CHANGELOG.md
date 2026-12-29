@@ -2,6 +2,25 @@
 
 Notable changes are recorded here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-29
+
+### Added
+
+- Optional top-edge taps for Previous Track, Play/Pause and Next Track. Set the strip height and outer zone widths, or disable individual zones.
+- A Settings control to request media-key posting permission only after opting in. Sliders do not require this permission.
+
+### Changed
+
+- The Swift package is now at the repository root. Build from source using `sh scripts/build-holdpad.sh`. Existing settings are retained; media controls start off.
+
+### Known limitations
+
+- Media controls were verified in Apple Music and YouTube in Chrome on macOS 26.7.3. macOS decides which player receives each event. Spotify and other players have not been verified.
+- Individual media cancellation cases, slider coexistence and native gesture pass-through were not separately verified on hardware.
+- Background pointer freezing remains deferred. The pointer can move during both adjustments and taps.
+
+This is a source-only pre-release. No signed, notarized app is available for download.
+
 ## [0.1.0-beta] - 2026-12-28
 
 ### Added
@@ -22,3 +41,4 @@ Notable changes are recorded here. The format is based on [Keep a Changelog](htt
 This is a source-only pre-release. Build locally from the [installation guide](docs/INSTALLATION.md). No signed, notarized app is available for download.
 
 [0.1.0-beta]: https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.1.0-beta
+[0.2.0]: https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.2.0

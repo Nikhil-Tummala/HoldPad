@@ -7,13 +7,12 @@ HoldPad welcomes focused fixes, documentation improvements, and reports from dif
 Fork and clone the repository. With Xcode selected, run from the project root:
 
 ```sh
-APP="$(sh poc/build-holdpad.sh)" && open "$APP"
+APP="$(sh scripts/build-holdpad.sh)" && open "$APP"
 ```
 
-Run the automated tests from `poc/`:
+Run the automated tests from the project root:
 
 ```sh
-cd poc
 swift test
 ```
 

@@ -1,6 +1,19 @@
 # Installation
 
-HoldPad targets macOS 14 or later on Apple silicon. It uses the built-in trackpad and controls built-in display brightness and supported audio outputs. The v0.2.0 release is source-only; there is no signed, notarized app to download.
+HoldPad targets macOS 14 or later on Apple silicon. It uses the built-in trackpad and controls built-in display brightness and supported audio outputs.
+
+## Install from the DMG
+
+1. Download the [Apple silicon DMG](https://github.com/Nikhil-Tummala/HoldPad/releases/download/v0.2.0/HoldPad-0.2.0-macos-arm64.dmg) and its [SHA-256 file](https://github.com/Nikhil-Tummala/HoldPad/releases/download/v0.2.0/HoldPad-0.2.0-macos-arm64.dmg.sha256) into the same folder. To verify the download, run this from that folder:
+
+   ```sh
+   shasum -a 256 -c HoldPad-0.2.0-macos-arm64.dmg.sha256
+   ```
+
+2. Quit any running copy of HoldPad. Open the DMG and drag **HoldPad.app** onto the **Applications** shortcut.
+3. Eject the disk image, then open HoldPad from **Applications**.
+
+The app is **ad-hoc signed and not Apple-notarized**. Gatekeeper may warn about or block a downloaded copy. If it blocks HoldPad, use the local source build below. The MIT license and third-party notices are included in the app bundle.
 
 ## Build from source
 

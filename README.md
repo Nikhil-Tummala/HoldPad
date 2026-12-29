@@ -29,9 +29,11 @@ HoldPad is a macOS menu bar app that uses your built-in trackpad to adjust volum
 
 Volume, brightness and media keys were verified on macOS 26.7.3. Media playback was checked in Apple Music and YouTube in Chrome. See the [changelog](CHANGELOG.md) for limitations.
 
-## Install from source
+## Install
 
-[v0.2.0](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.2.0) is the first regular HoldPad release. It is source-only. To build it, select Xcode and run:
+**[Download HoldPad v0.2.0 for Apple silicon](https://github.com/Nikhil-Tummala/HoldPad/releases/download/v0.2.0/HoldPad-0.2.0-macos-arm64.dmg)** ([SHA-256 checksum](https://github.com/Nikhil-Tummala/HoldPad/releases/download/v0.2.0/HoldPad-0.2.0-macos-arm64.dmg.sha256)). Open the DMG and drag **HoldPad.app** to **Applications**.
+
+The app is **ad-hoc signed and not Apple-notarized**. If Gatekeeper blocks the download, build locally from source instead. With Xcode selected, run:
 
 ```sh
 git clone --branch v0.2.0 https://github.com/Nikhil-Tummala/HoldPad.git
@@ -39,7 +41,7 @@ cd HoldPad
 APP="$(sh scripts/build-holdpad.sh)" && open "$APP"
 ```
 
-You can also download the source ZIP and checksum from the release. See [Installation](docs/INSTALLATION.md) for verification and setup.
+The source ZIP and checksum are also on the [release page](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.2.0). See [Installation](docs/INSTALLATION.md) for verification and setup.
 
 ## Use HoldPad
 

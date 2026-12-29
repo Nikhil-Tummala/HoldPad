@@ -31,7 +31,7 @@ Volume, brightness and media keys were verified on macOS 26.7.3. Media playback 
 
 ## Install from source
 
-[v0.2.0](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.2.0) is a source-only pre-release. With Xcode selected, run from the source folder:
+[v0.2.0](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.2.0) is the first regular HoldPad release. It is source-only. To build it, select Xcode and run:
 
 ```sh
 git clone --branch v0.2.0 https://github.com/Nikhil-Tummala/HoldPad.git
@@ -39,7 +39,7 @@ cd HoldPad
 APP="$(sh scripts/build-holdpad.sh)" && open "$APP"
 ```
 
-You can also download the source ZIP and checksum from the pre-release. See [Installation](docs/INSTALLATION.md) for verification and setup.
+You can also download the source ZIP and checksum from the release. See [Installation](docs/INSTALLATION.md) for verification and setup.
 
 ## Use HoldPad
 

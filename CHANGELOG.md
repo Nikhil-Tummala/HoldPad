@@ -19,7 +19,7 @@ Notable changes are recorded here. The format is based on [Keep a Changelog](htt
 - Individual media cancellation cases, slider coexistence and native gesture pass-through were not separately verified on hardware.
 - Background pointer freezing remains deferred. The pointer can move during both adjustments and taps.
 
-This is a source-only pre-release. No signed, notarized app is available for download.
+This is the first regular HoldPad release. It is source-only; no signed, notarized app is available for download.
 
 ## [0.1.0-beta] - 2026-12-28
 

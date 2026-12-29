@@ -1,6 +1,6 @@
 # Installation
 
-HoldPad targets macOS 14 or later on Apple silicon. It uses the built-in trackpad and controls built-in display brightness and supported audio outputs. The v0.2.0 pre-release is source-only; there is no signed, notarized app to download.
+HoldPad targets macOS 14 or later on Apple silicon. It uses the built-in trackpad and controls built-in display brightness and supported audio outputs. The v0.2.0 release is source-only; there is no signed, notarized app to download.
 
 ## Build from source
 
@@ -12,7 +12,7 @@ cd HoldPad
 APP="$(sh scripts/build-holdpad.sh)" && open "$APP"
 ```
 
-Alternatively, download the source ZIP and its checksum from the [v0.2.0 pre-release](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.2.0). Keep the two files in the same folder and verify the download before extracting:
+Alternatively, download the source ZIP and its checksum from the [v0.2.0 release](https://github.com/Nikhil-Tummala/HoldPad/releases/tag/v0.2.0). Keep the two files in the same folder and verify the download before extracting:
 
 ```sh
 shasum -a 256 -c HoldPad-0.2.0-source.zip.sha256
